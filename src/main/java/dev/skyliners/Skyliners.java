@@ -142,6 +142,7 @@ public final class Skyliners {
         NeoForge.EVENT_BUS.addListener(ZeroGravity::onTick);
         NeoForge.EVENT_BUS.addListener(ZeroGravity::onLoggedOut);
         NeoForge.EVENT_BUS.addListener(ZeroGravity::onJoinLevel);
+        NeoForge.EVENT_BUS.addListener(ZeroGravity::forget);
         NeoForge.EVENT_BUS.addListener(Passengers::onInteract);
         NeoForge.EVENT_BUS.addListener(Passengers::onTick);
         NeoForge.EVENT_BUS.addListener(FrameProtection::onBreakSpeed);

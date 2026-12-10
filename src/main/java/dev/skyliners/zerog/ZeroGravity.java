@@ -28,6 +28,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 public final class ZeroGravity {
@@ -183,7 +184,13 @@ public final class ZeroGravity {
     }
 
     public static void onLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
-        LEASES.remove(event.getEntity().getUUID());
+        if (LEASES.remove(event.getEntity().getUUID()) != null || weightless(event.getEntity())) {
+            letGo(event.getEntity());
+        }
+    }
+
+    public static void forget(ServerStoppedEvent event) {
+        LEASES.clear();
     }
 
     public static void onJoinLevel(EntityJoinLevelEvent event) {
